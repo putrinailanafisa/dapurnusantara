@@ -4,21 +4,21 @@
 Edit `lib/identitas.js` (NAMA, NIM, nama toko).
 
 ## 1. GitHub
-1. github.com > New repository `katalog-umkm`, Public (agar dosen bisa membuka), tanpa README.
+1. github.com > New repository `dapurnusantara`, Public (agar dosen bisa membuka), tanpa README.
 2. Di folder proyek:
 
        git init
        git add .
-       git commit -m "Aplikasi katalog UMKM"
+       git commit -m "Aplikasi Dapur Nusantara"
        git branch -M main
-       git remote add origin https://github.com/USERNAME/katalog-umkm.git
+       git remote add origin https://github.com/putrinailanafisa/dapurnusantara.git
        git push -u origin main
 
 Pakai git, bukan seret-lepas di web, supaya .gitignore berlaku dan file tersembunyi ikut.
 
 ## 2. Vercel
 1. Daftar vercel.com dengan akun GitHub, paket Hobby.
-2. Add New > Project > import `katalog-umkm` > Deploy.
+2. Add New > Project > import `dapurnusantara` > Deploy.
    Sebelum database terhubung, halaman menampilkan "Database belum dapat dihubungi". Itu wajar.
 
 ## 3. Database
