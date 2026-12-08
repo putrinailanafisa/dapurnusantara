@@ -42,117 +42,121 @@ export default async function Home({ searchParams }) {
 
   return (
     <PenyediaKeranjang>
-    <div className="app">
-      <aside>
-        <div className="logo">🍲 {TOKO}</div>
-        <nav>
-          <a href="/">🏠 Beranda</a>
-          <a href="#tambah">➕ Tambah Produk</a>
-          <a href="#menu">📋 Daftar Menu</a>
-          <a href="#keranjang">🛒 Pesanan</a>
-          <a href="/health">💚 Status /health</a>
+      <header className="atas">
+        <nav className="atas-isi" aria-label="Navigasi utama">
+          <div className="atas-kiri"><a href="#menu">Menu</a><a href="#keranjang">Pesanan</a></div>
+          <a href="/" className="merek"><span className="merek-ikon">DN</span><span className="merek-nama">{TOKO}</span></a>
+          <div className="atas-kanan"><a href="#tambah">Tambah Produk</a><a href="/health">Status</a></div>
         </nav>
-        <div className="identitas">
-          <small>Dibuat oleh</small>
-          <strong>{NAMA}</strong>
-          <span>NIM {NIM}</span>
-        </div>
-      </aside>
+      </header>
 
-      <main>
-        <header>
-          <div>
-            <h1>Halo, selamat datang!</h1>
-            <p>Pesan menu favoritmu hari ini</p>
+      <main className="wadah">
+        <section className="hero">
+          <Foto kelas="hero-foto" src="/gambar/banner.jpg" ikon="" />
+          <div className="hero-isi">
+            <p className="alis">Masakan rumahan nusantara</p>
+            <h1>{TOKO}</h1>
+            <p className="slogan">Pesan menu favoritmu hari ini</p>
+            <p className="deskripsi">
+              Dari dapur kecil ke meja makanmu. Pilih menu, masukkan ke keranjang, lalu buat pesanan dalam hitungan detik.
+            </p>
+            <div className="tombol-hero">
+              <a href="#menu" className="tombol utama">Lihat menu</a>
+              <a href="#tambah" className="tombol garis">Tambah produk</a>
+            </div>
           </div>
-          <Form className="cari" action="/">
-            <input name="cari" defaultValue={cari} placeholder="Cari menu..." aria-label="Cari menu" />
-            <button type="submit">Cari</button>
-          </Form>
-        </header>
+        </section>
 
-        <div className="banner">
-          <h2>Masakan rumahan, rasa juara</h2>
-          <p>{semua.length} produk tersimpan di katalog</p>
-          <a href="#menu">Lihat menu →</a>
-          <Foto kelas="bannerfoto" src="/gambar/banner.jpg" ikon="🍜" />
-        </div>
+        <dl className="strip">
+          <div><dd>{semua.length}</dd><dt>Menu tersimpan</dt></div>
+          <div><dd>{rupiah(termurah)}</dd><dt>Harga mulai</dt></div>
+          <div><dd>{Object.keys(KATEGORI).length}</dd><dt>Kategori</dt></div>
+          <div className="strip-pembuat"><dd>Siap Saji</dd><dt>Status Menu</dt></div>
+        </dl>
 
-        <h3>Kategori</h3>
-                <div className="kategori">
-          <Link href="/" className={pilih ? "" : "aktif"}><Foto kelas="kat" src="/gambar/semua.jpg" ikon="🍽️" />Semua</Link>
-          {Object.entries(KATEGORI).map(([k, ikon]) => (
-            <Link key={k} href={`/?kategori=${k}`} className={pilih === k ? "aktif" : ""}><Foto kelas="kat" src={`/gambar/${k.toLowerCase()}.jpg`} ikon={ikon} />{k}</Link>
-          ))}
-        </div>
+        <section className="bagian" id="menu">
+          <div className="bagian-kepala">
+            <div>
+              <p className="alis kecil">Menu kami</p>
+              <h2>Pilih yang kamu suka</h2>
+            </div>
+            <Form className="cari" action="/">
+              <input name="cari" defaultValue={cari} placeholder="Cari menu..." aria-label="Cari menu" />
+              <button type="submit">Cari</button>
+            </Form>
+          </div>
 
-        <h3 id="menu">Daftar Menu</h3>
-        {galat ? (
-          <p>Database belum dapat dihubungi.</p>
-        ) : produk.length === 0 ? (
-          <p>Belum ada produk.</p>
-        ) : (
-          <div className="grid">
-            {produk.map((p) => (
-              <article key={p.id}>
-                {foto(p, "gambar")}
-                <small>{p.kategori}</small>
-                <h4>{p.nama}</h4>
-                <strong>{rupiah(p.harga)}</strong>
-                <TombolPesan produk={p} />
-              </article>
+          <div className="kategori">
+            <Link href="/#menu" className={pilih ? "" : "aktif"}><Foto kelas="kat" src="/gambar/semua.jpg" ikon="🍽️" /><span className="kat-nama">Semua</span></Link>
+            {Object.entries(KATEGORI).map(([k, ikon]) => (
+              <Link key={k} href={`/?kategori=${k}#menu`} className={pilih === k ? "aktif" : ""}><Foto kelas="kat" src={`/gambar/${k.toLowerCase()}.jpg`} ikon={ikon} /><span className="kat-nama">{k}</span></Link>
             ))}
           </div>
-        )}
+
+          <div className="dua">
+            <div>
+              {galat ? (
+                <p className="kosong">Database belum dapat dihubungi.</p>
+              ) : produk.length === 0 ? (
+                <p className="kosong">Belum ada produk.</p>
+              ) : (
+                <div className="grid">
+                  {produk.map((p) => (
+                    <article key={p.id}>
+                      {foto(p, "gambar")}
+                      <small>{p.kategori}</small>
+                      <h4>{p.nama}</h4>
+                      <strong>{rupiah(p.harga)}</strong>
+                      <TombolPesan produk={p} />
+                    </article>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <aside className="samping">
+              <PanelPesanan />
+              <section className="panel">
+                <h3>Riwayat Pesanan</h3>
+                {pesanan.length === 0 && <p>Belum ada pesanan.</p>}
+                {pesanan.map((o) => (
+                  <p className="total" key={o.id}>
+                    <span>#{o.id} · {o.metode}</span>
+                    <strong>{rupiah(Number(o.total))}</strong>
+                  </p>
+                ))}
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <section className="panel tambah" id="tambah">
+          <div>
+            <p className="alis kecil">Untuk pemilik usaha</p>
+            <h3>Tambah produk baru</h3>
+            <p>Menu yang ditambahkan akan tersimpan otomatis dan langsung muncul di daftar katalog.</p>
+          </div>
+          <form action={tambahProduk}>
+            <label>Nama produk<input name="nama" maxLength={100} required /></label>
+            <label>Harga (Rp)<input name="harga" type="number" min={1} max={1000000000} step={1} required /></label>
+            <label>Kategori
+              <select name="kategori">
+                {Object.keys(KATEGORI).map((k) => <option key={k}>{k}</option>)}
+              </select>
+            </label>
+            <label>Link gambar (opsional)<input name="gambar" type="url" pattern="https://.*" maxLength={1000} placeholder="https://..." /></label>
+            <button type="submit">Simpan produk</button>
+          </form>
+        </section>
       </main>
 
-      <div className="kanan">
-        <div className="ringkasan">
-          <div><small>Total menu</small><strong>{semua.length}</strong></div>
-          <div><small>Harga mulai</small><strong>{rupiah(termurah)}</strong></div>
-        </div>
+      <a href="#keranjang" className="fab">Pesanan</a>
 
-      <PanelPesanan />
-
-      <section className="panel" id="tambah">
-        <h3>Tambah Produk</h3>
-        <form action={tambahProduk}>
-          <label>Nama produk<input name="nama" maxLength={100} required /></label>
-          <label>Harga (Rp)<input name="harga" type="number" min={1} max={1000000000} step={1} required /></label>
-          <label>Kategori
-            <select name="kategori">
-              {Object.keys(KATEGORI).map((k) => <option key={k}>{k}</option>)}
-            </select>
-          </label>
-          <label>Link gambar (opsional)<input name="gambar" type="url" pattern="https://.*" maxLength={1000} placeholder="https://..." /></label>
-          <button type="submit">Simpan</button>
-        </form>
-      </section>
-
-        <section className="panel">
-          <h3>Riwayat Pesanan</h3>
-          {pesanan.length === 0 && <p>Belum ada pesanan.</p>}
-          {pesanan.map((o) => (
-            <p className="total" key={o.id}>
-              <span>#{o.id} · {o.metode}</span>
-              <strong>{rupiah(Number(o.total))}</strong>
-            </p>
-          ))}
-        </section>
-
-        <section className="panel">
-          <h3>Baru Ditambahkan</h3>
-          {semua.length === 0 && <p>Belum ada produk.</p>}
-          {semua.slice(0, 3).map((p) => (
-            <div className="baris" key={p.id}>
-              {foto(p, "mini")}
-              <div><b>{p.nama}</b><small>{p.kategori}</small></div>
-              <strong>{rupiah(p.harga)}</strong>
-            </div>
-          ))}
-        </section>
-      </div>
-    </div>
+      <footer className="kaki">
+        <p className="kaki-merek">{TOKO}</p>
+        <p>Dibuat oleh <b>{NAMA}</b>, NIM <b>{NIM}</b></p>
+        <p>Tugas Cloud Computing</p>
+      </footer>
     </PenyediaKeranjang>
   );
 }
