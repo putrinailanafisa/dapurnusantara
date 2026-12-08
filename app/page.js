@@ -134,7 +134,7 @@ export default async function Home({ searchParams }) {
           <div>
             <p className="alis kecil">Untuk pemilik usaha</p>
             <h3>Tambah produk baru</h3>
-            <p>Menu yang ditambahkan akan tersimpan otomatis dan langsung muncul di daftar katalog.</p>
+            <p>Menu yang ditambahkan akan tersimpan otomatis dan langsung muncul di daftar menu.</p>
           </div>
           <form action={tambahProduk}>
             <label>Nama produk<input name="nama" maxLength={100} required /></label>
