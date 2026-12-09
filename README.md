@@ -6,3 +6,5 @@ Next.js + Neon Postgres, di-deploy di Vercel.
 - `/health` : cek status koneksi database
 
 Kredensial database hanya disimpan di environment variable `DATABASE_URL` di Vercel.
+
+catatan uji preview deployment fitur-slogan
