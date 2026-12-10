@@ -1,31 +1,16 @@
 import Link from "next/link";
 import Form from "next/form";
 import { PenyediaKeranjang, TombolPesan, PanelPesanan } from "./keranjang";
-import { HeroOtomatis } from "./hero-otomatis";
 import { getSql, siapkanTabel } from "../lib/db";
 import { NAMA, NIM, TOKO } from "../lib/identitas";
 import { KATEGORI } from "../lib/kategori";
 import { Foto } from "./foto";
 import { tambahProduk } from "./actions";
+import { EtalaseInteraktif, ReviewPelanggan } from "./etalase-dan-review";
 
 export const dynamic = "force-dynamic";
 
 const rupiah = (n) => "Rp " + n.toLocaleString("id-ID");
-
-const ULASAN_PELANGGAN = [
-  {
-    nama: "Rina Kusuma",
-    teks: "Masakannya terasa seperti buatan rumah sendiri, bumbunya pas dan porsinya bikin kenyang. Pesanan juga cepat sampai!",
-  },
-  {
-    nama: "Bagas Saputra",
-    teks: "Pilihan menunya variatif dan harganya bersahabat. Cocok banget buat makan siang bareng teman-teman.",
-  },
-  {
-    nama: "Tari Wulandari",
-    teks: "Kemasannya rapi dan rasanya konsisten enak. Pasti bakal langganan pesan lagi di Dapur Nusantara!",
-  },
-];
 
 export default async function Home({ searchParams }) {
   const params = await searchParams;
@@ -67,7 +52,21 @@ export default async function Home({ searchParams }) {
       </header>
 
       <main className="wadah">
-        <HeroOtomatis toko={TOKO} />
+        <section className="hero">
+          <Foto kelas="hero-foto" src="/gambar/banner.jpg" ikon="" />
+          <div className="hero-isi">
+            <p className="alis">Masakan rumahan nusantara</p>
+            <h1>{TOKO}</h1>
+            <p className="slogan">Pesan menu favoritmu hari ini</p>
+            <p className="deskripsi">
+              Dari dapur kecil ke meja makanmu. Pilih menu, masukkan ke keranjang, lalu buat pesanan dalam hitungan detik.
+            </p>
+            <div className="tombol-hero">
+              <a href="#menu" className="tombol utama">Lihat menu</a>
+              <a href="#tambah" className="tombol garis">Tambah produk</a>
+            </div>
+          </div>
+        </section>
 
         <dl className="strip">
           <div><dd>{semua.length}</dd><dt>Menu tersimpan</dt></div>
@@ -75,6 +74,8 @@ export default async function Home({ searchParams }) {
           <div><dd>{Object.keys(KATEGORI).length}</dd><dt>Kategori</dt></div>
           <div className="strip-pembuat"><dd>Siap Saji</dd><dt>Status Menu</dt></div>
         </dl>
+
+        <EtalaseInteraktif />
 
         <section className="bagian" id="menu">
           <div className="bagian-kepala">
@@ -151,124 +152,16 @@ export default async function Home({ searchParams }) {
           </form>
         </section>
 
-        <section
-          className="bagian"
-          id="review"
-          style={{ marginTop: "48px", marginBottom: "24px" }}
-        >
-          <div style={{ textAlign: "center", marginBottom: "28px" }}>
-            <h2 style={{ fontSize: "1.75rem", fontWeight: 800 }}>
-              Review Pelanggan {TOKO}
-            </h2>
-          </div>
-
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-              gap: "20px",
-            }}
-          >
-            {ULASAN_PELANGGAN.map((item) => (
-              <article
-                key={item.nama}
-                style={{
-                  backgroundColor: "#FFFDF9",
-                  border: "1px solid #E6D6C8",
-                  borderRadius: "18px",
-                  padding: "22px",
-                  boxShadow: "0 4px 14px rgba(74, 18, 28, 0.05)",
-                }}
-              >
-                <div
-                  style={{
-                    color: "#D97757",
-                    fontSize: "1rem",
-                    letterSpacing: "2px",
-                    marginBottom: "12px",
-                  }}
-                >
-                  ★★★★★
-                </div>
-                <p style={{ lineHeight: 1.65, margin: "0 0 16px" }}>
-                  &ldquo;{item.teks}&rdquo;
-                </p>
-                <p style={{ fontWeight: 700, margin: 0 }}>— {item.nama}</p>
-              </article>
-            ))}
-          </div>
-        </section>
+        <ReviewPelanggan namaToko={TOKO} />
       </main>
 
       <a href="#keranjang" className="fab">Pesanan</a>
 
-      <footer
-        id="kontak"
-        style={{
-          backgroundColor: "#4A121C",
-          color: "#FDF6EC",
-          marginTop: "48px",
-        }}
-      >
-        <div
-          style={{
-            maxWidth: "1120px",
-            margin: "0 auto",
-            padding: "48px 24px 28px",
-          }}
-        >
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-              gap: "32px",
-              paddingBottom: "32px",
-              borderBottom: "1px solid rgba(253, 246, 236, 0.18)",
-            }}
-          >
-            <div>
-              <h3 style={{ color: "#F7D9B9", marginTop: 0, marginBottom: "10px" }}>
-                Alamat
-              </h3>
-              <p style={{ margin: "0 0 4px", fontWeight: 700 }}>{TOKO}</p>
-              <p style={{ margin: "0 0 4px", lineHeight: 1.6 }}>
-                Jl. Surya Kencana No. 18, Pamulang Barat
-              </p>
-              <p style={{ margin: 0, lineHeight: 1.6 }}>
-                Kota Tangerang Selatan, Banten
-              </p>
-            </div>
-
-            <div>
-              <h3 style={{ color: "#F7D9B9", marginTop: 0, marginBottom: "10px" }}>
-                Jam Operasional
-              </h3>
-              <p style={{ margin: "0 0 6px" }}>Senin – Jumat: 09.00 – 20.00</p>
-              <p style={{ margin: "0 0 6px" }}>Sabtu: 10.00 – 21.00</p>
-              <p style={{ margin: 0 }}>Minggu: 10.00 – 17.00</p>
-            </div>
-
-            <div>
-              <h3 style={{ color: "#F7D9B9", marginTop: 0, marginBottom: "10px" }}>
-                Kontak &amp; Media Sosial
-              </h3>
-              <p style={{ margin: "0 0 6px" }}>WhatsApp: 0812-3456-7890</p>
-              <p style={{ margin: "0 0 6px" }}>Email: halo@dapurnusantara.id</p>
-              <p style={{ margin: 0 }}>Instagram: @dapurnusantara.id</p>
-            </div>
-          </div>
-
-          <div
-            style={{
-              paddingTop: "20px",
-              textAlign: "center",
-              fontSize: "0.9rem",
-              color: "#F7D9B9",
-            }}
-          >
-            Dibuat oleh {NAMA}, NIM {NIM} — Tugas Cloud Computing, di-deploy di Vercel
-          </div>
-        </div>
+      <footer className="kaki">
+        <p className="kaki-merek">{TOKO}</p>
+        <p className="kaki-alamat">Jl. Surya Kencana No. 1, Pamulang Barat, Kec. Pamulang, Kota Tangerang Selatan, Banten</p>
+        <p>Dibuat oleh <b>{NAMA}</b>, NIM <b>{NIM}</b></p>
+        <p>Tugas Cloud Computing</p>
       </footer>
     </PenyediaKeranjang>
   );
