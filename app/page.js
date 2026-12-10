@@ -155,7 +155,7 @@ export default async function Home({ searchParams }) {
       <footer className="kaki">
         <p className="kaki-merek">{TOKO}</p>
         <p>Dibuat oleh <b>{NAMA}</b>, NIM <b>{NIM}</b></p>
-        <p>Tugas Cloud Computing</p>
+        <p>Tugas Cloud Computing-preview</p>
       </footer>
     </PenyediaKeranjang>
   );
