@@ -1015,3 +1015,103 @@ body,
   background: #fffdf8;
   border-color: var(--garis);
 }
+
+@media (max-width: 640px) {
+  /* 1. Rapikan deretan nama menu di bawah thumbnail supaya tidak saling nabrak */
+  .etalase-thumbs,
+  .thumbs,
+  [class*="thumb"] {
+    gap: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px;
+  }
+
+  .etalase-thumbs > *,
+  .thumbs > *,
+  [class*="thumb"] > * {
+    flex: 0 0 auto;
+    min-width: 72px;
+    max-width: 84px;
+  }
+
+  .etalase-thumbs span,
+  .etalase-thumbs small,
+  .thumbs span,
+  .thumbs small,
+  [class*="thumb"] span,
+  [class*="thumb"] small {
+    display: block;
+    font-size: .62rem;
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 4px;
+  }
+
+  /* 2. Beri ruang bawah halaman & geser tombol Pesanan agar tidak menindih teks */
+  main.wadah {
+    padding-bottom: 92px;
+  }
+
+  .strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .strip > div {
+    min-width: 0;
+    padding: 12px 10px;
+  }
+
+  .strip dd {
+    font-size: 1.05rem;
+    line-height: 1.25;
+    word-break: break-word;
+  }
+
+  .fab {
+    right: 14px;
+    bottom: 14px;
+    z-index: 40;
+    padding: 10px 18px;
+    font-size: .88rem;
+  }
+
+  /* 3. Rapikan footer di HP supaya alamat & ikon tidak tabrakan */
+  .kaki-baru {
+    padding: 36px 18px 28px;
+    overflow: hidden;
+  }
+
+  .kaki-konten {
+    grid-template-columns: minmax(0, 1fr);
+    padding-right: 0;
+    gap: 22px;
+    text-align: center;
+  }
+
+  .kaki-kontak-baris {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+    max-width: 280px;
+    margin-inline: auto;
+  }
+
+  .kaki-pojok-kanan {
+    position: relative;
+    width: 180px;
+    height: 155px;
+    margin: 8px auto -12px;
+  }
+
+  .kaki-gambar-melayang {
+    width: 124px;
+    height: 124px;
+    right: 26px;
+    bottom: 12px;
+  }
+}
