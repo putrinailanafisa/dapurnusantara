@@ -159,7 +159,7 @@ export default async function Home({ searchParams }) {
               © 2026 {TOKO}
             </p>
             <p className="kaki-identitas-bawah">
-              Dibuat oleh <b>{NAMA}</b> · NIM <b>{NIM}</b> · <span>Tugas Cloud Computing</span>
+              Dibuat oleh <b>{NAMA}</b> · NIM <b>{NIM}</b> · <span>Tugas Cloud Computing (preview Deployment)</span>
             </p>
           </div>
 
